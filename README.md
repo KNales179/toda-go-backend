@@ -2,49 +2,51 @@
 
 Backend API for **TODA-Go**, a digital platform developed to support tricycle transportation and regulatory operations.
 
-The backend provides the application programming interface, authentication, data management, and server-side business logic used by the TODA-Go frontend and other system components.
+The backend provides the REST API, authentication, database integration, server-side business logic, and data management required by the system's client applications.
 
 ## Overview
 
-The TODA-Go backend follows a REST API architecture and is responsible for handling requests from client applications, processing business logic, managing persistent data, and enforcing access control.
+The TODA-Go backend follows a REST API architecture and serves as the central service layer between client applications and the database.
 
-The system is designed around role-based access, allowing different users to access functionality according to their assigned role and permissions.
+It handles authentication, authorization, data processing, validation, and access to transportation and regulatory records.
 
 ## Features
 
 * RESTful API
-* User authentication and authorization
+* User authentication
 * JWT-based authentication
-* Role-based access control
+* Role-based authorization
 * Driver management
 * Vehicle management
 * Franchise management
 * Violation management
 * Transaction management
-* Regulatory records management
+* Regulatory record management
 * Request validation
 * Centralized error handling
-* Database integration
+* MongoDB database integration
 * Environment-based configuration
 
 ## Tech Stack
 
-**Runtime & Framework**
+### Runtime & Framework
 
 * Node.js
 * Express.js
 
-**Database**
+### Database
 
 * MongoDB
 * MongoDB Atlas
 
-**Authentication**
+### Authentication & Security
 
 * JSON Web Tokens (JWT)
 * Password hashing
+* Role-based access control
+* Environment-based secrets
 
-**Development Tools**
+### Development Tools
 
 * Git
 * GitHub
@@ -53,13 +55,13 @@ The system is designed around role-based access, allowing different users to acc
 
 ## Architecture
 
-The backend follows a modular structure that separates API routes, controllers, models, middleware, and supporting services.
+The backend separates API routing, request handling, database models, middleware, and supporting services.
 
-```text id="backend-tree"
+```text
 src/
-├── config/          # Database and application configuration
+├── config/          # Application and database configuration
 ├── controllers/     # Request handling and business logic
-├── middleware/      # Authentication, authorization, and request middleware
+├── middleware/      # Authentication and authorization middleware
 ├── models/          # Database models and schemas
 ├── routes/          # API route definitions
 ├── services/        # Supporting application services
@@ -68,13 +70,13 @@ src/
 └── server.js        # Server entry point
 ```
 
-> The exact directory structure may vary depending on the current implementation.
+The exact structure may vary depending on the current implementation.
 
 ## API
 
-The backend exposes versioned API endpoints for the system's core resources.
+The backend exposes API endpoints for the system's primary resources.
 
-Example endpoint structure:
+A typical API structure follows:
 
 ```text
 /api/v1/
@@ -88,7 +90,7 @@ Example endpoint structure:
 
 Protected resources require a valid authentication token.
 
-Example request header:
+Example:
 
 ```http
 Authorization: Bearer <token>
@@ -96,40 +98,40 @@ Authorization: Bearer <token>
 
 ## Authentication
 
-TODA-Go uses token-based authentication for protected API resources.
+TODA-Go uses token-based authentication for protected resources.
 
-The authentication flow generally consists of:
+The general authentication flow is:
 
-1. User submits login credentials.
+1. The client submits user credentials.
 2. The server validates the credentials.
-3. A JWT is generated for the authenticated user.
-4. The client includes the token with subsequent protected requests.
+3. A JWT is issued for an authenticated user.
+4. The client sends the token with protected requests.
 5. Authentication middleware validates the token.
 6. Authorization rules determine whether the user can access the requested resource.
 
-Passwords are stored using secure one-way hashing rather than plaintext values.
+User passwords are stored using one-way password hashing rather than plaintext storage.
 
 ## Database
 
-The application uses **MongoDB** for persistent data storage, with **MongoDB Atlas** used for cloud-hosted database infrastructure.
+The backend uses **MongoDB** for persistent data storage, with **MongoDB Atlas** providing the cloud database infrastructure.
 
-The database stores records required by the transportation and regulatory workflows, including users, drivers, vehicles, franchises, violations, and transactions.
+The database contains records associated with the system's transportation and regulatory workflows, including users, drivers, vehicles, franchises, violations, and transactions.
 
-## Environment Variables
+## Environment Configuration
 
 Create a `.env` file in the project root and provide the required configuration values.
 
 Example:
 
-```env id="backend-env"
+```env
 PORT=5000
-MONGODB_URI=mongodb://localhost:27017/toda_go
+MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_secret_key
 ```
 
-Use the appropriate MongoDB Atlas connection string and production configuration when deploying the application.
+Production deployments should use secure environment variables rather than hard-coded credentials.
 
-**Never commit `.env` files, database credentials, JWT secrets, or other sensitive configuration to version control.**
+Never commit `.env` files, database credentials, JWT secrets, or other sensitive configuration to version control.
 
 ## Getting Started
 
@@ -144,19 +146,19 @@ Use the appropriate MongoDB Atlas connection string and production configuration
 
 Clone the repository:
 
-```bash id="backend-clone"
+```bash
 git clone <repository-url>
 ```
 
 Navigate to the project directory:
 
-```bash id="backend-cd"
+```bash
 cd <repository-folder>
 ```
 
 Install dependencies:
 
-```bash id="backend-install"
+```bash
 npm install
 ```
 
@@ -168,53 +170,53 @@ Create a `.env` file and configure the required environment variables.
 
 Start the development server:
 
-```bash id="backend-dev"
+```bash
 npm run dev
 ```
 
-Or start the server directly:
+If a development script is not configured, the server can be started directly using the project's configured entry point.
 
-```bash id="backend-start"
-npm start
-```
+### Production
 
-The API will run on the configured port.
-
-## Production
-
-Build and deployment requirements depend on the hosting environment.
-
-Before deploying:
+Before deploying the backend:
 
 * Configure production environment variables.
 * Use a production MongoDB Atlas connection.
 * Generate a strong JWT secret.
-* Restrict database network access appropriately.
-* Disable development-only configuration.
+* Configure appropriate database network access.
 * Review CORS configuration.
-* Ensure sensitive credentials are excluded from version control.
+* Disable development-only configuration.
+* Keep credentials and secrets outside version control.
 
-## Related Projects
+## Related Components
 
-TODA-Go consists of multiple components that work together as part of the overall system.
+TODA-Go is composed of multiple system components:
 
-* **TODA-Go Frontend** — User-facing web application
+* **TODA-Go Frontend** — Client-facing web application
 * **TODA-Go Admin** — Administrative and regulatory management interface
-* **TODA-Go Backend** — API and server-side services
+* **TODA-Go Backend** — REST API and server-side services
 * **TODA-Go Mobile** — Mobile application for supported transportation workflows
 
-## Development
+## Development Notes
 
-This repository is primarily intended for development, demonstration, and portfolio purposes.
+This repository is maintained primarily as a portfolio and project demonstration.
 
-Contributions and modifications should maintain the existing separation between routes, controllers, models, middleware, and services.
+The source code is publicly visible so that the implementation, API architecture, database integration, and development practices can be reviewed.
+
+Sensitive configuration, credentials, private keys, and deployment secrets are not included in the repository.
 
 ## License
 
-This project is licensed under the **MIT License**. See the [`LICENSE`](LICENSE) file for the full license text.
+### Proprietary — All Rights Reserved
+
+This repository is publicly available for **portfolio, educational, and demonstration purposes**.
+
+No permission is granted to copy, modify, reproduce, distribute, sublicense, publish, or use the source code or substantial portions of it for another project without prior written permission from the copyright holder.
+
+Viewing and evaluating the source code through this repository does not grant ownership or any additional rights to the software.
+
+For permission to use any portion of this project beyond viewing and evaluation, contact the copyright holder.
 
 ## Author
 
 **IBell**
-
-GitHub: [@IBell](https://github.com/)
